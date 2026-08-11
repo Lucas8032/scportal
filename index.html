@@ -1,228 +1,811 @@
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Verificação de Segurança</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-}
+  <title>Antonio Carlos Gomes Filho | Serviços de Malote</title>
 
-body{
-  font-family: Arial, Helvetica, sans-serif;
-  background: linear-gradient(135deg,#e2e8f0,#f8fafc);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  height:100vh;
-}
+  <meta name="description"
+        content="Antonio Carlos Gomes Filho - Serviços de malote não realizados pelo Correio Nacional. Abaetetuba - Pará.">
 
-/* Container */
-.container{
-  width:100%;
-  max-width:380px;
-  text-align:center;
-  padding:15px;
-}
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
 
-/* Card */
-.card{
-  background:#ffffff;
-  border-radius:12px;
-  padding:25px;
-  box-shadow:0 10px 30px rgba(0,0,0,0.1);
-  animation:fadeIn 0.6s ease;
-}
+    html {
+      scroll-behavior: smooth;
+    }
 
-.title{
-  font-size:20px;
-  color:#1e293b;
-  margin-bottom:8px;
-  font-weight:600;
-}
+    body {
+      background: #f5f7fa;
+      color: #172033;
+    }
 
-.subtitle{
-  font-size:13px;
-  color:#475569;
-  margin-bottom:20px;
-}
+    header {
+      background: #fff;
+      border-bottom: 1px solid #e5e7eb;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
 
-/* Captcha */
-.captcha-box{
-  border:1px solid #d1d5db;
-  border-radius:8px;
-  padding:15px;
-  background:#f9fafb;
-}
+    .navbar {
+      max-width: 1180px;
+      height: 74px;
+      margin: auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
 
-.captcha-row{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-}
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #123b67;
+      font-size: 18px;
+      font-weight: 700;
+    }
 
-/* Área checkbox */
-.check-area{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  padding:10px;
-  border-radius:6px;
-  cursor:pointer;
-  transition:0.2s;
-}
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: #123b67;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 20px;
+    }
 
-.check-area:hover{
-  background:#e2e8f0;
-}
+    nav {
+      display: flex;
+      gap: 25px;
+    }
 
-.check-area input{
-  width:22px;
-  height:22px;
-  cursor:pointer;
-}
+    nav a {
+      text-decoration: none;
+      color: #4b5563;
+      font-size: 14px;
+      font-weight: 600;
+    }
 
-.check-text{
-  font-size:14px;
-  color:#1e293b;
-}
+    nav a:hover {
+      color: #123b67;
+    }
 
-/* Marca */
-.captcha-brand{
-  text-align:center;
-  font-size:10px;
-  color:#64748b;
-}
+    .hero {
+      min-height: 480px;
+      display: flex;
+      align-items: center;
+      background:
+        linear-gradient(rgba(9,34,60,.83), rgba(9,34,60,.83)),
+        url("https://images.unsplash.com/photo-1586528116493-da8b6f7e8c2d?auto=format&fit=crop&w=1800&q=80")
+        center/cover;
+    }
 
-.captcha-brand img{
-  width:34px;
-  display:block;
-  margin:0 auto 3px;
-}
+    .hero-content {
+      width: 1180px;
+      max-width: 100%;
+      margin: auto;
+      padding: 70px 20px;
+      color: #fff;
+    }
 
-/* Loader */
-.loader{
-  width:22px;
-  height:22px;
-  border:3px solid #cbd5f5;
-  border-top:3px solid #2563eb;
-  border-radius:50%;
-  animation:spin 1s linear infinite;
-  display:none;
-}
+    .tag {
+      display: inline-block;
+      padding: 9px 15px;
+      border-radius: 30px;
+      background: rgba(255,255,255,.14);
+      border: 1px solid rgba(255,255,255,.25);
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
 
-@keyframes spin{
-  0%{transform:rotate(0);}
-  100%{transform:rotate(360deg);}
-}
+    .hero h1 {
+      max-width: 760px;
+      font-size: 48px;
+      line-height: 1.12;
+      margin-bottom: 20px;
+    }
 
-/* Rodapé */
-.footer{
-  margin-top:15px;
-  font-size:12px;
-  color:#64748b;
-}
+    .hero p {
+      max-width: 680px;
+      color: #e5edf5;
+      font-size: 18px;
+      line-height: 1.7;
+      margin-bottom: 30px;
+    }
 
-.footer span{
-  display:block;
-  margin-top:4px;
-  color:#94a3b8;
-}
+    .button {
+      display: inline-block;
+      padding: 14px 24px;
+      border-radius: 8px;
+      background: #fff;
+      color: #123b67;
+      text-decoration: none;
+      font-weight: 700;
+    }
 
-/* Selo segurança */
-.secure{
-  margin-top:15px;
-  font-size:12px;
-  color:#16a34a;
-  font-weight:600;
-}
+    section {
+      max-width: 1180px;
+      margin: auto;
+      padding: 75px 20px;
+    }
 
-/* animação */
-@keyframes fadeIn{
-  from{
-    opacity:0;
-    transform:translateY(15px);
-  }
-  to{
-    opacity:1;
-    transform:translateY(0);
-  }
-}
-</style>
+    .section-title {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-title span {
+      color: #27679d;
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .section-title h2 {
+      margin-top: 10px;
+      color: #14253a;
+      font-size: 34px;
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .about-image {
+      height: 360px;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .about-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about-text h2 {
+      font-size: 32px;
+      margin-bottom: 18px;
+    }
+
+    .about-text p {
+      color: #667085;
+      line-height: 1.8;
+      margin-bottom: 15px;
+    }
+
+    .company-info {
+      margin-top: 25px;
+      padding: 20px;
+      background: #f1f5f9;
+      border-radius: 12px;
+    }
+
+    .company-info div {
+      margin-bottom: 10px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .company-info div:last-child {
+      margin-bottom: 0;
+    }
+
+    .services {
+      max-width: none;
+      background: #fff;
+    }
+
+    .services-inner {
+      max-width: 1180px;
+      margin: auto;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      overflow: hidden;
+      transition: .2s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(0,0,0,.08);
+    }
+
+    .card-image {
+      height: 190px;
+      overflow: hidden;
+    }
+
+    .card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 22px;
+    }
+
+    .card-content h3 {
+      margin-bottom: 10px;
+      font-size: 19px;
+    }
+
+    .card-content p {
+      color: #667085;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    /* POLÍTICA */
+
+    .privacy {
+      background: #fff;
+      border-top: 1px solid #e5e7eb;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .privacy-content {
+      max-width: 950px;
+      margin: auto;
+    }
+
+    .privacy-content h2 {
+      color: #14253a;
+      font-size: 34px;
+      margin-bottom: 12px;
+    }
+
+    .privacy-update {
+      color: #667085;
+      font-size: 13px;
+      margin-bottom: 35px;
+    }
+
+    .privacy-content h3 {
+      color: #123b67;
+      font-size: 20px;
+      margin-top: 28px;
+      margin-bottom: 10px;
+    }
+
+    .privacy-content p {
+      color: #596579;
+      font-size: 15px;
+      line-height: 1.8;
+      margin-bottom: 14px;
+    }
+
+    .privacy-content ul {
+      margin: 10px 0 15px 22px;
+      color: #596579;
+      line-height: 1.8;
+    }
+
+    .privacy-box {
+      margin-top: 30px;
+      padding: 20px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      border-left: 4px solid #123b67;
+    }
+
+    .highlight {
+      background: #123b67;
+      color: #fff;
+      border-radius: 18px;
+      padding: 45px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .highlight h2 {
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    .highlight p {
+      color: #dce7f2;
+      line-height: 1.6;
+    }
+
+    footer {
+      background: #0d2238;
+      color: #fff;
+      padding: 45px 20px 25px;
+    }
+
+    .footer-content {
+      max-width: 1180px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 40px;
+    }
+
+    footer h3 {
+      margin-bottom: 15px;
+    }
+
+    footer p,
+    footer li {
+      color: #b9c7d5;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    footer ul {
+      list-style: none;
+    }
+
+    footer a {
+      color: #b9c7d5;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: #fff;
+    }
+
+    .copyright {
+      max-width: 1180px;
+      margin: 35px auto 0;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,.12);
+      color: #91a3b5;
+      font-size: 13px;
+    }
+
+    @media (max-width: 800px) {
+
+      nav {
+        display: none;
+      }
+
+      .hero h1 {
+        font-size: 36px;
+      }
+
+      .about,
+      .cards,
+      .footer-content {
+        grid-template-columns: 1fr;
+      }
+
+      .highlight {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 30px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<div class="container">
+<header>
+  <div class="navbar">
 
-  <div class="card">
-
-    <div class="title">Verificação de Segurança</div>
-    <div class="subtitle">
-      Confirme que você é humano para continuar
+    <div class="logo">
+      <div class="logo-icon">✉</div>
+      <span>Antonio Carlos Gomes Filho</span>
     </div>
 
-    <div class="captcha-box">
+    <nav>
+      <a href="#inicio">Início</a>
+      <a href="#empresa">Empresa</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#privacidade">Privacidade</a>
+      <a href="#contato">Contato</a>
+    </nav>
 
-      <div class="captcha-row">
+  </div>
+</header>
 
-        <label class="check-area">
-          <input type="checkbox" id="check">
-          <div id="loader" class="loader"></div>
-          <span class="check-text" id="text">Não sou um robô</span>
-        </label>
 
-        <div class="captcha-brand">
-          <img src="https://www.gstatic.com/recaptcha/api2/logo_48.png">
-          reCAPTCHA
-          <br>
-          <span style="font-size:9px;">Privacidade - Termos</span>
+<main>
+
+  <!-- HERO -->
+
+  <section class="hero" id="inicio">
+
+    <div class="hero-content">
+
+      <span class="tag">Soluções em malote e logística</span>
+
+      <h1>
+        Serviços de malote com praticidade e organização
+      </h1>
+
+      <p>
+        Soluções para coleta, transporte e entrega de documentos,
+        correspondências e pequenos volumes, com atendimento
+        voltado às necessidades de cada cliente.
+      </p>
+
+      <a href="#servicos" class="button">
+        Conheça nossos serviços
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- EMPRESA -->
+
+  <section id="empresa">
+
+    <div class="about">
+
+      <div class="about-image">
+        <img
+          src="https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=1000&q=80"
+          alt="Serviços de logística e entrega">
+      </div>
+
+      <div class="about-text">
+
+        <h2>Sobre a empresa</h2>
+
+        <p>
+          A empresa <strong>49.859.707 Antonio Carlos Gomes Filho</strong>
+          atua no segmento de serviços de malote, oferecendo soluções
+          para movimentação e entrega de documentos e volumes.
+        </p>
+
+        <p>
+          Fundada em 08 de março de 2023, a empresa está localizada
+          na cidade de Abaetetuba, no estado do Pará.
+        </p>
+
+        <div class="company-info">
+
+          <div>
+            <strong>CNPJ:</strong>
+            49.859.707/0001-47
+          </div>
+
+          <div>
+            <strong>Data de fundação:</strong>
+            08/03/2023
+          </div>
+
+          <div>
+            <strong>Localização:</strong>
+            Abaetetuba - PA
+          </div>
+
+          <div>
+            <strong>Atividade principal:</strong>
+            53.20-2-01 - Serviços de malote não realizados pelo Correio Nacional
+          </div>
+
+          <div>
+            <strong>Situação cadastral:</strong>
+            Ativa
+          </div>
+
         </div>
 
       </div>
 
     </div>
 
-    <div class="secure">
-      ✔ Ambiente seguro e protegido
+  </section>
+
+
+  <!-- SERVIÇOS -->
+
+  <section class="services" id="servicos">
+
+    <div class="services-inner">
+
+      <div class="section-title">
+        <span>Nossas soluções</span>
+        <h2>Serviços e soluções</h2>
+      </div>
+
+      <div class="cards">
+
+        <div class="card">
+
+          <div class="card-image">
+            <img
+              src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80"
+              alt="Transporte de documentos">
+          </div>
+
+          <div class="card-content">
+            <h3>Malote de documentos</h3>
+            <p>
+              Soluções para transporte e movimentação de documentos
+              entre diferentes pontos.
+            </p>
+          </div>
+
+        </div>
+
+
+        <div class="card">
+
+          <div class="card-image">
+            <img
+              src="https://images.unsplash.com/photo-1616401784845-180882ba9ba8?auto=format&fit=crop&w=800&q=80"
+              alt="Entrega de correspondências">
+          </div>
+
+          <div class="card-content">
+            <h3>Correspondências</h3>
+            <p>
+              Coleta e entrega organizada de correspondências,
+              documentos e materiais diversos.
+            </p>
+          </div>
+
+        </div>
+
+
+        <div class="card">
+
+          <div class="card-image">
+            <img
+              src="https://images.unsplash.com/photo-1605733160314-4fc7dac4bb16?auto=format&fit=crop&w=800&q=80"
+              alt="Pequenos volumes">
+          </div>
+
+          <div class="card-content">
+            <h3>Pequenos volumes</h3>
+            <p>
+              Transporte de pequenos volumes com praticidade,
+              organização e acompanhamento do serviço.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
     </div>
 
-    <div class="footer">
-      Após marcar a opção, a verificação será realizada automaticamente
-      <span>Isso ajuda a proteger o sistema contra acessos indevidos</span>
+  </section>
+
+
+  <!-- POLÍTICA DE PRIVACIDADE -->
+
+  <section class="privacy" id="privacidade">
+
+    <div class="privacy-content">
+
+      <h2>Política de Privacidade</h2>
+
+      <div class="privacy-update">
+        Última atualização: 11 de agosto de 2026
+      </div>
+
+      <p>
+        A empresa <strong>49.859.707 Antonio Carlos Gomes Filho</strong>,
+        inscrita no CNPJ sob nº <strong>49.859.707/0001-47</strong>,
+        valoriza a privacidade e a proteção dos dados pessoais de seus
+        clientes e visitantes.
+      </p>
+
+      <p>
+        Esta Política de Privacidade apresenta, de forma transparente,
+        como as informações eventualmente fornecidas por meio deste
+        site podem ser tratadas.
+      </p>
+
+
+      <h3>1. Dados que podem ser coletados</h3>
+
+      <p>
+        Dependendo da forma de utilização do site e dos canais de
+        atendimento, poderão ser fornecidas informações como nome,
+        telefone, endereço de e-mail e outras informações necessárias
+        para o atendimento solicitado pelo usuário.
+      </p>
+
+
+      <h3>2. Finalidade do tratamento</h3>
+
+      <p>
+        Os dados eventualmente fornecidos poderão ser utilizados para
+        atender solicitações, responder dúvidas, prestar informações
+        sobre os serviços e manter a comunicação com o usuário.
+      </p>
+
+
+      <h3>3. Compartilhamento de informações</h3>
+
+      <p>
+        A empresa não comercializa dados pessoais. As informações poderão
+        ser compartilhadas somente quando necessário para a prestação
+        de determinado serviço, cumprimento de obrigação legal ou
+        atendimento de solicitação válida das autoridades competentes.
+      </p>
+
+
+      <h3>4. Segurança</h3>
+
+      <p>
+        São adotadas medidas razoáveis de segurança para proteger as
+        informações contra acessos não autorizados, perda, alteração
+        ou divulgação indevida.
+      </p>
+
+
+      <h3>5. Cookies</h3>
+
+      <p>
+        Este site poderá utilizar cookies ou tecnologias semelhantes
+        para melhorar a experiência de navegação, compreender o uso
+        do site e auxiliar no funcionamento de determinados recursos.
+      </p>
+
+
+      <h3>6. Links externos</h3>
+
+      <p>
+        O site poderá eventualmente apresentar links para páginas ou
+        serviços de terceiros. A empresa não se responsabiliza pelas
+        práticas de privacidade ou pelo conteúdo desses sites externos.
+      </p>
+
+
+      <h3>7. Direitos do titular</h3>
+
+      <p>
+        O titular dos dados pessoais poderá solicitar, quando aplicável,
+        informações sobre o tratamento de seus dados, correção,
+        atualização, eliminação ou outras medidas previstas na legislação
+        aplicável, observadas as hipóteses legais de conservação.
+      </p>
+
+
+      <h3>8. Alterações nesta política</h3>
+
+      <p>
+        Esta Política de Privacidade poderá ser atualizada periodicamente
+        para refletir alterações nos serviços, na legislação ou nas
+        práticas adotadas pela empresa.
+      </p>
+
+
+      <div class="privacy-box">
+
+        <strong>Responsável pelo tratamento:</strong>
+
+        <p>
+          Antonio Carlos Gomes Filho<br>
+          CNPJ: 49.859.707/0001-47<br>
+          Abaetetuba - Pará
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- CONTATO -->
+
+  <section id="contato">
+
+    <div class="highlight">
+
+      <div>
+        <h2>Soluções para sua rotina</h2>
+
+        <p>
+          Conte com serviços voltados para malotes,
+          documentos, correspondências e pequenos volumes.
+        </p>
+      </div>
+
+      <a href="#empresa" class="button">
+        Ver informações
+      </a>
+
+    </div>
+
+  </section>
+
+</main>
+
+
+<!-- RODAPÉ -->
+
+<footer>
+
+  <div class="footer-content">
+
+    <div>
+      <h3>Antonio Carlos Gomes Filho</h3>
+
+      <p>
+        Serviços de malote não realizados pelo Correio Nacional.
+      </p>
+    </div>
+
+
+    <div>
+
+      <h3>Empresa</h3>
+
+      <ul>
+        <li>CNPJ: 49.859.707/0001-47</li>
+        <li>Abaetetuba - PA</li>
+        <li>Situação: Ativa</li>
+      </ul>
+
+    </div>
+
+
+    <div>
+
+      <h3>Links</h3>
+
+      <ul>
+        <li>
+          <a href="#inicio">Início</a>
+        </li>
+
+        <li>
+          <a href="#empresa">Empresa</a>
+        </li>
+
+        <li>
+          <a href="#servicos">Serviços</a>
+        </li>
+
+        <li>
+          <a href="#privacidade">Política de Privacidade</a>
+        </li>
+      </ul>
+
     </div>
 
   </div>
 
-</div>
 
-<script>
-const check = document.getElementById("check");
-const loader = document.getElementById("loader");
-const text = document.getElementById("text");
+  <div class="copyright">
 
-check.addEventListener("change", () => {
+    © 2026 Antonio Carlos Gomes Filho.
+    Todos os direitos reservados.
 
-  if(check.checked){
-    loader.style.display = "inline-block";
-    text.innerText = "Verificando...";
+  </div>
 
-    setTimeout(() => {
-      loader.style.display = "none";
-      text.innerText = "Verificado ✔";
-
-      // 🔴 TROQUE AQUI
-      window.location.href = "https://veiculosguias-digital.com/sc/4586";
-
-    }, 1800);
-  }
-
-});
-</script>
+</footer>
 
 </body>
 </html>
+```
